@@ -1,0 +1,15 @@
+{
+  "permissions": {
+    "allow": [
+      "WebSearch",
+      "WebFetch(domain:platform.fatsecret.com)",
+      "mcp__claude_ai_Context7__resolve-library-id",
+      "WebFetch(domain:www.canada.ca)",
+      "WebFetch(domain:extension.k-state.edu)",
+      "Skill(dataviz)",
+      "Skill(dataviz:*)",
+      "Skill(run)",
+      "Skill(run:*)"
+    ]
+  }
+}
