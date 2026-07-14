@@ -19,11 +19,12 @@ export function NavLinks() {
         <Link
           key={href}
           href={href}
+          aria-current={pathname.startsWith(href) ? "page" : undefined}
           className={cn(
-            "rounded-md px-3 py-1.5 text-sm font-medium transition-colors",
+            "rounded-full px-3 py-1.5 text-sm font-medium transition-colors sm:px-3.5",
             pathname.startsWith(href)
-              ? "bg-secondary text-secondary-foreground"
-              : "text-muted-foreground hover:text-foreground"
+              ? "bg-primary/10 text-primary font-semibold"
+              : "text-muted-foreground hover:bg-muted hover:text-foreground"
           )}
         >
           {label}

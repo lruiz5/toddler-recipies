@@ -32,7 +32,7 @@ export default async function SettingsPage({
 
   return (
     <div className="mx-auto grid w-full max-w-lg gap-6">
-      <h1 className="text-2xl font-semibold">Settings</h1>
+      <h1 className="text-3xl font-semibold">Settings</h1>
 
       <Card>
         <CardHeader>

@@ -1,5 +1,12 @@
 import Link from "next/link";
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import {
+  Beef,
+  ChevronLeft,
+  ChevronRight,
+  Flame,
+  Soup,
+  UtensilsCrossed,
+} from "lucide-react";
 import { createClient } from "@/lib/supabase/server";
 import { Button } from "@/components/ui/button";
 import {
@@ -52,8 +59,13 @@ export default async function DashboardPage({
   if (!child) {
     return (
       <Card>
-        <CardContent className="py-12 text-center">
-          <h1 className="mb-2 text-xl font-semibold">Welcome! 🥣</h1>
+        <CardContent className="flex flex-col items-center py-12 text-center">
+          <div className="mb-4 flex size-12 items-center justify-center rounded-2xl bg-primary text-primary-foreground">
+            <Soup className="size-6" aria-hidden />
+          </div>
+          <h1 className="mb-1 text-2xl font-semibold">
+            Welcome to Little Bites
+          </h1>
           <p className="mb-6 text-muted-foreground">
             Set up your child&apos;s profile to start tracking daily nutrition.
           </p>
@@ -107,7 +119,7 @@ export default async function DashboardPage({
     <div className="grid gap-6">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-semibold">
+          <h1 className="text-3xl font-semibold">
             {child.name}&apos;s day
           </h1>
           <p className="text-sm text-muted-foreground">
@@ -140,37 +152,54 @@ export default async function DashboardPage({
       {/* KPI row */}
       <div className="grid gap-4 sm:grid-cols-3">
         <Card>
-          <CardContent className="pt-6">
-            <p className="text-sm text-muted-foreground">Calories</p>
-            <p className="text-3xl font-semibold">
-              {Math.round(intake.calories ?? 0)}
-            </p>
-            <p className="text-xs text-muted-foreground">
-              of ~{calorieTarget} kcal estimated need
-            </p>
+          <CardContent className="flex items-center gap-3">
+            <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-orange-100 text-orange-600 dark:bg-orange-900/40 dark:text-orange-300">
+              <Flame className="size-5" aria-hidden />
+            </div>
+            <div>
+              <p className="text-sm text-muted-foreground">Calories</p>
+              <p className="text-2xl font-semibold tabular-nums">
+                {Math.round(intake.calories ?? 0)}
+              </p>
+              <p className="text-xs text-muted-foreground">
+                of ~{calorieTarget} kcal estimated need
+              </p>
+            </div>
           </CardContent>
         </Card>
         <Card>
-          <CardContent className="pt-6">
-            <p className="text-sm text-muted-foreground">Protein</p>
-            <p className="text-3xl font-semibold">
-              {(intake.protein_g ?? 0).toFixed(1).replace(/\.0$/, "")}
-              <span className="ml-1 text-base font-normal text-muted-foreground">
-                g
-              </span>
-            </p>
-            <p className="text-xs text-muted-foreground">
-              of {DV_REFERENCE[band].protein_g!.value} g RDA
-            </p>
+          <CardContent className="flex items-center gap-3">
+            <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-rose-100 text-rose-600 dark:bg-rose-900/40 dark:text-rose-300">
+              <Beef className="size-5" aria-hidden />
+            </div>
+            <div>
+              <p className="text-sm text-muted-foreground">Protein</p>
+              <p className="text-2xl font-semibold tabular-nums">
+                {(intake.protein_g ?? 0).toFixed(1).replace(/\.0$/, "")}
+                <span className="ml-1 text-base font-normal text-muted-foreground">
+                  g
+                </span>
+              </p>
+              <p className="text-xs text-muted-foreground">
+                of {DV_REFERENCE[band].protein_g!.value} g RDA
+              </p>
+            </div>
           </CardContent>
         </Card>
         <Card>
-          <CardContent className="pt-6">
-            <p className="text-sm text-muted-foreground">Meals logged</p>
-            <p className="text-3xl font-semibold">{logs.length}</p>
-            <p className="text-xs text-muted-foreground">
-              {isToday ? "so far today" : formatDisplayDate(date)}
-            </p>
+          <CardContent className="flex items-center gap-3">
+            <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-emerald-100 text-emerald-600 dark:bg-emerald-900/40 dark:text-emerald-300">
+              <UtensilsCrossed className="size-5" aria-hidden />
+            </div>
+            <div>
+              <p className="text-sm text-muted-foreground">Meals logged</p>
+              <p className="text-2xl font-semibold tabular-nums">
+                {logs.length}
+              </p>
+              <p className="text-xs text-muted-foreground">
+                {isToday ? "so far today" : formatDisplayDate(date)}
+              </p>
+            </div>
           </CardContent>
         </Card>
       </div>

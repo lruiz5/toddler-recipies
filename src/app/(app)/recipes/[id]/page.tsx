@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { Clock, Users } from "lucide-react";
 import { createClient } from "@/lib/supabase/server";
 import { Button } from "@/components/ui/button";
 import {
@@ -56,14 +57,21 @@ export default async function RecipeDetailPage({
     <div className="grid gap-6">
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-semibold">{recipe.name}</h1>
+          <h1 className="text-3xl font-semibold">{recipe.name}</h1>
           {recipe.description && (
             <p className="mt-1 text-muted-foreground">{recipe.description}</p>
           )}
-          <div className="mt-2 flex gap-2">
-            <Badge variant="outline">{Number(recipe.servings)} servings</Badge>
+          <div className="mt-3 flex gap-2">
+            <Badge variant="secondary">
+              <Users aria-hidden />
+              {Number(recipe.servings)} serving
+              {Number(recipe.servings) !== 1 ? "s" : ""}
+            </Badge>
             {recipe.prep_time_minutes != null && (
-              <Badge variant="outline">{recipe.prep_time_minutes} min prep</Badge>
+              <Badge variant="secondary">
+                <Clock aria-hidden />
+                {recipe.prep_time_minutes} min prep
+              </Badge>
             )}
           </div>
         </div>
@@ -98,8 +106,12 @@ export default async function RecipeDetailPage({
             <CardContent>
               <ul className="grid gap-2 text-sm">
                 {recipeIngredients.map((ri) => (
-                  <li key={ri.id} className="flex justify-between gap-4">
+                  <li key={ri.id} className="flex items-baseline gap-2">
                     <span>{ri.ingredients?.name}</span>
+                    <span
+                      className="flex-1 border-b border-dotted border-border"
+                      aria-hidden
+                    />
                     <span className="shrink-0 text-muted-foreground">
                       {ri.unit_label
                         ? `${ri.unit_label} (${Number(ri.quantity_grams)} g)`
